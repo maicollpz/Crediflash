@@ -92,14 +92,6 @@ button:hover{background:#0956ae}
 
     <div class="logo">CrediFlash</div>
     <div class="sublogo">Experiencia digital de financiación</div>
-
-    <div class="aviso">
-        <strong>Proyecto académico:</strong> esta es una experiencia ficticia.
-        Utiliza únicamente datos inventados. No ingreses documentos,
-        teléfonos, direcciones ni información personal real.
-        No somos una entidad financiera.
-    </div>
-
     <div class="progreso">
         <div class="barra" id="barra"></div>
     </div>
