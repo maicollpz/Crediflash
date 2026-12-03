@@ -135,15 +135,15 @@ button:hover{background:#0956ae}
         <p>Todos los campos deben completarse.</p>
 
         <label class="etiqueta">Nombre</label>
-        <input id="nombre" placeholder="Ejemplo: Usuario Demo">
+        <input id="nombre" placeholder=>
 
         <label class="etiqueta">Identificación</label>
         <input id="identificacion" placeholder=>
 
         <label class="etiqueta">Dirección</label>
-        <input id="direccion" placeholder="Ejemplo: Calle de prueba 123">
+        <input id="direccion" placeholder=>
 
-        <label class="etiqueta">Teléfono ficticio</label>
+        <label class="etiqueta">Teléfono</label>
         <input id="telefono" type="tel" placeholder=>
 
         <label class="etiqueta">Actividad</label>
@@ -162,7 +162,7 @@ button:hover{background:#0956ae}
             <option value="2500000">$2.500.000</option>
         </select>
 
-        <label class="etiqueta">Imagen de prueba (opcional)</label>
+        <label class="etiqueta">Imagen del documento</label>
         <input type="file" id="foto" accept="image/*">
         <img id="vistaPrevia" class="miniatura" alt="Vista previa de imagen">
 
