@@ -536,7 +536,7 @@ h1{color:#60a5fa}
 </head>
 <body>
 <div class="contenedor">
-    <h1>CrediFlash | Consola </h1>
+    <h1>CrediFlash | Consola Atacante </h1>
     <div class="subtitulo">Monitor de eventos</div>
 
     <div class="tarjeta">
@@ -554,15 +554,6 @@ h1{color:#60a5fa}
 
     <div class="tarjeta">
         <h3>Evaluación de seguridad</h3>
-
-        <div class="alerta">
-            <strong>Riesgo que se estudia:</strong><br>
-            Una aplicación con controles de acceso deficientes podría
-            permitir que una persona no autorizada consulte información
-            que debería estar protegida. Esta pantalla representa
-            un escenario educativo, no una intrusión real.
-        </div>
-
         <div class="seguro">
             <strong>Información personal:</strong><br>
             Nombre: No transmitido.<br>
@@ -572,10 +563,7 @@ h1{color:#60a5fa}
             Fotografía: No transmitida.
         </div>
     </div>
-
     <div class="pie">
-        Proyecto académico · Simulación con datos ficticios.
-        No representa un ataque real ni una vulnerabilidad comprobada.
     </div>
 </div>
 </body>
