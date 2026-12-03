@@ -112,12 +112,17 @@ button:hover{background:#0956ae}
         <p>Antes de continuar, conoce cómo se manejará la información durante esta actividad.</p>
 
         <div class="aviso">
-            <strong>La empresa financiera ficticia Dinero Fácil recibe solicitudes de personas interesadas en obtener un crédito. Cuando un cliente realiza una solicitud, un asesor registra información de ejemplo. Posteriormente, el sistema organiza y verifica los datos ingresados. Después, la empresa realiza un análisis de demostración y genera un resultado visual. En un sistema real, la información debe almacenarse de forma segura y solamente debe ser consultada por personal autorizado. Esta actividad académica utiliza datos inventados y no transmite información personal al servidor.</strong>
+            <strong>La empresa financiera ficticia Dinero Fácil recibe solicitudes de personas 
+            interesadas en obtener un crédito. Cuando un cliente realiza una solicitud, un asesor 
+            registra información de ejemplo. Posteriormente, el sistema organiza y verifica los
+            datos ingresados. Después, la empresa realiza un análisis de demostración y genera un 
+            resultado visual. En un sistema real, la información debe almacenarse de forma segura y 
+            solamente debe ser consultada por personal autorizado.</strong>
         </div>
 
         <label class="checkline">
             <input type="checkbox" id="acepto">
-            <span>Confirmo que utilizaré exclusivamente datos ficticios y entiendo el propósito educativo de esta actividad.</span>
+            <span>Confirmo que utilizaré y entiendo el propósito de esta actividad.</span>
         </label>
 
         <div class="error" id="errorPrivacidad"></div>
@@ -127,19 +132,19 @@ button:hover{background:#0956ae}
     <!-- 3. FORMULARIO -->
     <section class="paso" id="paso3">
         <h1>Completa tus datos de prueba</h1>
-        <p>Todos los campos deben completarse con información inventada.</p>
+        <p>Todos los campos deben completarse.</p>
 
-        <label class="etiqueta">Nombre ficticio</label>
+        <label class="etiqueta">Nombre</label>
         <input id="nombre" placeholder="Ejemplo: Usuario Demo">
 
-        <label class="etiqueta">Identificación ficticia</label>
-        <input id="identificacion" placeholder="Ejemplo: 00000000">
+        <label class="etiqueta">Identificación</label>
+        <input id="identificacion" placeholder=>
 
-        <label class="etiqueta">Dirección ficticia</label>
+        <label class="etiqueta">Dirección</label>
         <input id="direccion" placeholder="Ejemplo: Calle de prueba 123">
 
         <label class="etiqueta">Teléfono ficticio</label>
-        <input id="telefono" type="tel" placeholder="Ejemplo: 3000000000">
+        <input id="telefono" type="tel" placeholder=>
 
         <label class="etiqueta">Actividad</label>
         <select id="perfil">
@@ -149,7 +154,7 @@ button:hover{background:#0956ae}
             <option>Independiente</option>
         </select>
 
-        <label class="etiqueta">Cantidad ilustrativa</label>
+        <label class="etiqueta">Cantidad</label>
         <select id="monto">
             <option value="">Selecciona una cantidad</option>
             <option value="1000000">$1.000.000</option>
@@ -160,11 +165,6 @@ button:hover{background:#0956ae}
         <label class="etiqueta">Imagen de prueba (opcional)</label>
         <input type="file" id="foto" accept="image/*">
         <img id="vistaPrevia" class="miniatura" alt="Vista previa de imagen">
-
-        <div class="aviso">
-            La imagen seleccionada solo se previsualiza en tu navegador.
-            No se carga ni se envía al servidor.
-        </div>
 
         <div class="error" id="errorFormulario"></div>
 
