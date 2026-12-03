@@ -98,7 +98,6 @@ button:hover{background:#0956ae}
 
         <a class="whatsapp" href="https://wa.me/573214521804?text=Hola%2C%20quiero%20conocer%20la%20experiencia%20educativa%20CrediFlash."
            target="_blank" rel="noopener noreferrer">
-            Contactar por WhatsApp
         </a>
     </section>
 
