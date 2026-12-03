@@ -48,11 +48,7 @@ button:hover{background:#0956ae}
 .secundario{background:#edf4fc;color:#145da9}
 .secundario:hover{background:#dceafa}
 }
-.whatsapp:hover{background:#159c50}
-.aviso{
-    background:#eff6ff;border:1px solid #d5e8ff;
-    padding:13px;border-radius:10px;font-size:12px;
-    line-height:1.5;color:#315577;margin:15px 0
+
 }
 .checkline{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#52647b;margin-top:16px}
 .checkline input{width:auto;margin-top:2px}
