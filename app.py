@@ -1,7 +1,16 @@
 
-from flask import Flask, render_template_string
+from flask import Flask, render_template_string, request, jsonify
+from datetime import datetime
 
 app = Flask(__name__)
+
+# Registro temporal de eventos ficticios
+ultimo_evento = {
+    "estado": "Esperando una solicitud de prueba",
+    "actividad": "Sin datos",
+    "cantidad": "Sin datos",
+    "fecha": "Sin registros"
+}
 
 PAGINA = """
 <!DOCTYPE html>
@@ -47,9 +56,6 @@ button{
 button:hover{background:#0956ae}
 .secundario{background:#edf4fc;color:#145da9}
 .secundario:hover{background:#dceafa}
-}
-
-}
 .checkline{display:flex;gap:9px;align-items:flex-start;font-size:12px;color:#52647b;margin-top:16px}
 .checkline input{width:auto;margin-top:2px}
 .error{color:#c0392b;font-size:12px;margin-top:9px}
@@ -72,6 +78,11 @@ button:hover{background:#0956ae}
 .numero{letter-spacing:3px;font-size:17px;margin:16px 0}
 .datos-tarjeta{display:flex;justify-content:space-between;font-size:11px;color:#dbeafe}
 .miniatura{max-width:100%;max-height:170px;display:none;margin:12px auto;border-radius:9px;border:1px solid #dce5ef}
+.aviso{
+    background:#f1f6fc;border:1px solid #dce8f5;
+    padding:14px;border-radius:10px;font-size:13px;
+    line-height:1.6;color:#52647b;margin-top:15px
+}
 .pie{text-align:center;font-size:10px;color:#94a3b8;margin-top:22px}
 </style>
 </head>
@@ -81,6 +92,13 @@ button:hover{background:#0956ae}
 
     <div class="logo">CrediFlash</div>
     <div class="sublogo">Experiencia digital de financiación</div>
+
+    <div class="aviso">
+        <strong>Proyecto académico:</strong> esta es una experiencia ficticia.
+        Utiliza únicamente datos inventados. No ingreses documentos,
+        teléfonos, direcciones ni información personal real.
+        No somos una entidad financiera.
+    </div>
 
     <div class="progreso">
         <div class="barra" id="barra"></div>
@@ -102,21 +120,12 @@ button:hover{background:#0956ae}
         <p>Antes de continuar, conoce cómo se manejará la información durante esta actividad.</p>
 
         <div class="aviso">
-            <strong>La empresa financiera Dinero Fácil recibe diariamente solicitudes de personas 
-            interesadas en obtener un crédito. Cuando un cliente realiza una solicitud, un asesor 
-            registra sus datos personales, como nombre completo, número de identificación, dirección, 
-            teléfono y ocupación. Posteriormente, el sistema organiza y verifica la información ingresada 
-            para comprobar que los datos sean correctos. Después, la empresa realiza un análisis de la 
-            solicitud y genera un resultado que se comunica al cliente. Finalmente, la información se 
-            almacena en una base de datos protegida, a la cual solamente puede acceder el personal autorizado. 
-            De esta manera, la empresa realiza un tratamiento de datos desde el momento en que recibe la información 
-            hasta su almacenamiento y protección.
-            <br><br>
+            <strong>La empresa financiera ficticia Dinero Fácil recibe solicitudes de personas interesadas en obtener un crédito. Cuando un cliente realiza una solicitud, un asesor registra información de ejemplo. Posteriormente, el sistema organiza y verifica los datos ingresados. Después, la empresa realiza un análisis de demostración y genera un resultado visual. En un sistema real, la información debe almacenarse de forma segura y solamente debe ser consultada por personal autorizado. Esta actividad académica utiliza datos inventados y no transmite información personal al servidor.</strong>
         </div>
 
         <label class="checkline">
             <input type="checkbox" id="acepto">
-            <span>He leído la información y entiendo que debo utilizar.</span>
+            <span>Confirmo que utilizaré exclusivamente datos ficticios y entiendo el propósito educativo de esta actividad.</span>
         </label>
 
         <div class="error" id="errorPrivacidad"></div>
@@ -125,20 +134,20 @@ button:hover{background:#0956ae}
 
     <!-- 3. FORMULARIO -->
     <section class="paso" id="paso3">
-        <h1>Completa tus datos</h1>
-        <p></p>
+        <h1>Completa tus datos de prueba</h1>
+        <p>Todos los campos deben completarse con información inventada.</p>
 
-        <label class="etiqueta">Nombre de demostración</label>
-        <input id="nombre">
+        <label class="etiqueta">Nombre ficticio</label>
+        <input id="nombre" placeholder="Ejemplo: Usuario Demo">
 
-        <label class="etiqueta">Número de identificación </label>
-        <input id="identificacion">
+        <label class="etiqueta">Identificación ficticia</label>
+        <input id="identificacion" placeholder="Ejemplo: 00000000">
 
-        <label class="etiqueta">Dirección </label>
-        <input id="direccion">
+        <label class="etiqueta">Dirección ficticia</label>
+        <input id="direccion" placeholder="Ejemplo: Calle de prueba 123">
 
-        <label class="etiqueta">Número de teléfono </label>
-        <input id="telefono" type="tel">
+        <label class="etiqueta">Teléfono ficticio</label>
+        <input id="telefono" type="tel" placeholder="Ejemplo: 3000000000">
 
         <label class="etiqueta">Actividad</label>
         <select id="perfil">
@@ -156,11 +165,13 @@ button:hover{background:#0956ae}
             <option value="2500000">$2.500.000</option>
         </select>
 
-        <label class="etiqueta">Imagen</label>
+        <label class="etiqueta">Imagen de prueba (opcional)</label>
         <input type="file" id="foto" accept="image/*">
         <img id="vistaPrevia" class="miniatura" alt="Vista previa de imagen">
 
         <div class="aviso">
+            La imagen seleccionada solo se previsualiza en tu navegador.
+            No se carga ni se envía al servidor.
         </div>
 
         <div class="error" id="errorFormulario"></div>
@@ -184,7 +195,7 @@ button:hover{background:#0956ae}
     <section class="paso centrado" id="paso5">
         <div class="icono">✓</div>
         <h1>Proceso completado</h1>
-        <p>La información fue revisada .</p>
+        <p>La revisión visual de los datos ficticios ha finalizado.</p>
 
         <div class="aviso">
             <strong>Valor ilustrativo:</strong>
@@ -199,7 +210,7 @@ button:hover{background:#0956ae}
     <!-- 6. TARJETA DIGITAL -->
     <section class="paso centrado" id="paso6">
         <h1>Tarjeta digital de demostración</h1>
-        <p></p>
+        <p>Representación visual de una tarjeta ficticia.</p>
 
         <div class="tarjeta" id="tarjeta">
             <div style="display:flex;justify-content:space-between">
@@ -229,10 +240,10 @@ button:hover{background:#0956ae}
     <!-- 7. RESUMEN -->
     <section class="paso" id="paso7">
         <h1>Resumen de tu recorrido</h1>
-        <p>Estos datos se muestran únicamente en esta sesión del navegador.</p>
+        <p>Los datos se muestran únicamente en esta sesión del navegador.</p>
 
         <div class="aviso">
-            <strong>Nombre:</strong> <span id="resNombre"></span><br><br>
+            <strong>Nombre ficticio:</strong> <span id="resNombre"></span><br><br>
             <strong>Identificación:</strong> <span id="resId"></span><br><br>
             <strong>Dirección:</strong> <span id="resDireccion"></span><br><br>
             <strong>Teléfono:</strong> <span id="resTelefono"></span><br><br>
@@ -257,6 +268,7 @@ button:hover{background:#0956ae}
     </section>
 
     <div class="pie">
+        CrediFlash · Proyecto académico de demostración
     </div>
 </div>
 
@@ -280,7 +292,7 @@ function irA(numero){
 function aceptarPrivacidad(){
     if(!document.getElementById('acepto').checked){
         document.getElementById('errorPrivacidad').textContent =
-            'Debes confirmar que utilizarás datos ficticios.';
+            'Confirma que utilizarás datos ficticios.';
         return;
     }
 
@@ -323,7 +335,7 @@ document.getElementById('foto').addEventListener('change', function(){
     document.getElementById('errorFormulario').textContent = '';
 });
 
-function validarFormulario(){
+async function validarFormulario(){
     const nombre = document.getElementById('nombre').value.trim();
     const identificacion = document.getElementById('identificacion').value.trim();
     const direccion = document.getElementById('direccion').value.trim();
@@ -341,7 +353,7 @@ function validarFormulario(){
 
     if(!/^[0-9+() -]{7,20}$/.test(telefono)){
         error.textContent =
-            'Ingresa un número de teléfono ficticio válido.';
+            'Ingresa un teléfono ficticio válido.';
         return;
     }
 
@@ -356,7 +368,27 @@ function validarFormulario(){
         monto: monto
     };
 
-    iniciarVerificacion();
+    // Solo se envían dos datos de demostración no sensibles.
+    try {
+        const respuesta = await fetch('/registrar-demo', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                perfil: perfil,
+                monto: monto
+            })
+        });
+
+        if(!respuesta.ok){
+            throw new Error('Error de registro');
+        }
+
+        iniciarVerificacion();
+
+    } catch (errorRegistro) {
+        error.textContent =
+            'No se pudo registrar el evento. Intenta nuevamente.';
+    }
 }
 
 function iniciarVerificacion(){
@@ -403,7 +435,7 @@ function mostrarResultado(){
         formatoPesos(datosDemo.monto);
 
     document.getElementById('nombreTarjeta').textContent =
-        datosDemo.nombre.toUpperCase();
+        'USUARIO DEMO';
 
     document.getElementById('resNombre').textContent =
         datosDemo.nombre;
@@ -473,15 +505,13 @@ function reiniciar(){
 </html>
 """
 
-
 CONSOLA = """
 <!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CrediFlash | consola del atacante</title>
-
+<title>CrediFlash | Consola educativa</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -489,98 +519,75 @@ body{
     font-family:Arial,sans-serif;padding:25px
 }
 .contenedor{max-width:850px;margin:auto}
-h1{color:#60a5fa;margin-bottom:8px}
+h1{color:#60a5fa}
 .subtitulo{color:#9fb1c9;font-size:14px;margin-bottom:25px}
 .tarjeta{
     background:#12243d;border:1px solid #263d5c;
-    border-radius:15px;padding:25px
+    border-radius:15px;padding:25px;margin-bottom:20px
 }
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
-.dato{margin-bottom:20px}
 .etiqueta{
     font-size:11px;color:#93a9c5;
     text-transform:uppercase;letter-spacing:1px;margin-bottom:7px
 }
-.valor{font-size:15px;color:white;font-weight:500}
-.documento{
-    background:linear-gradient(135deg,#eaf3ff,#c8dcf3);
-    color:#163b65;border-radius:13px;padding:18px;
-    min-height:180px;border:2px solid #8eb5df
+.valor{font-size:16px;color:white;font-weight:bold;margin-bottom:20px}
+.estado{
+    padding:12px;border-radius:9px;
+    background:#123b32;color:#6ee7b7;margin-bottom:20px
 }
-.documento strong{font-size:14px}
-.documento-titulo{font-size:10px;margin-top:6px}
-.documento-demo{
-    font-size:30px;text-align:center;
-    margin-top:25px;font-weight:bold;letter-spacing:3px
+.alerta{
+    border:1px solid #a16207;background:#422006;
+    color:#fde68a;padding:15px;border-radius:10px;
+    line-height:1.5;font-size:13px
 }
-.sello{
-    border:2px dashed #3479bd;padding:9px;
-    text-align:center;margin-top:20px;font-size:11px;font-weight:bold
+.seguro{
+    background:#102f4c;padding:15px;border-radius:10px;
+    margin-top:15px;line-height:1.7;font-size:13px
 }
-.nota{color:#9fb1c9;font-size:12px;line-height:1.5;margin-top:12px}
-@media(max-width:600px){
-    .grid{grid-template-columns:1fr}
-}
+.pie{font-size:11px;color:#93a9c5;margin-top:20px}
 </style>
 </head>
-
 <body>
 <div class="contenedor">
-
-    <h1>CrediFlash</h1>
-    <div class="subtitulo">Ficha de demostración</div>
+    <h1>CrediFlash | Consola educativa</h1>
+    <div class="subtitulo">Monitor de eventos de demostración</div>
 
     <div class="tarjeta">
-        <div class="grid">
+        <div class="estado">● {{ evento.estado }}</div>
 
-            <div>
-                <div class="dato">
-                    <div class="etiqueta">Nombre</div>
-                    <div class="valor">Usuario</div>
-                </div>
+        <div class="etiqueta">Actividad registrada</div>
+        <div class="valor">{{ evento.actividad }}</div>
 
-                <div class="dato">
-                    <div class="etiqueta">Identificación </div>
-                    <div class="valor">00000000</div>
-                </div>
+        <div class="etiqueta">Cantidad ilustrativa</div>
+        <div class="valor">{{ evento.cantidad }}</div>
 
-                <div class="dato">
-                    <div class="etiqueta">Dirección </div>
-                    <div class="valor">Calle de prueba 123</div>
-                </div>
+        <div class="etiqueta">Fecha del evento</div>
+        <div class="valor">{{ evento.fecha }}</div>
+    </div>
 
-                <div class="dato">
-                    <div class="etiqueta">Número de teléfono </div>
-                    <div class="valor">300 000 0000</div>
-                </div>
+    <div class="tarjeta">
+        <h3>Evaluación de seguridad</h3>
 
-                <div class="dato">
-                    <div class="etiqueta">Actividad</div>
-                    <div class="valor">Estudiante</div>
-                </div>
-
-                <div class="dato">
-                    <div class="etiqueta">Cantidad ilustrativa</div>
-                    <div class="valor">$2.500.000</div>
-                </div>
-            </div>
-
-            <div>
-                <div class="documento">
-                    <strong>CREDIFLASH</strong>
-                    <div class="documento-titulo">DOCUMENTO</div>
-                    <div class="documento-demo">DEMO</div>
-                    <div class="sello">SIN VALIDEZ · DATOS</div>
-                </div>
-
-                <p class="nota">
-                    Imagen ilustrativa incorporada al proyecto.
-                    No corresponde a un documento real ni a una fotografía
-                    subida por un participante.
-                </p>
-            </div>
-
+        <div class="alerta">
+            <strong>Riesgo que se estudia:</strong><br>
+            Una aplicación con controles de acceso deficientes podría
+            permitir que una persona no autorizada consulte información
+            que debería estar protegida. Esta pantalla representa
+            un escenario educativo, no una intrusión real.
         </div>
+
+        <div class="seguro">
+            <strong>Información personal:</strong><br>
+            Nombre: No transmitido.<br>
+            Identificación: No transmitida.<br>
+            Dirección: No transmitida.<br>
+            Teléfono: No transmitido.<br>
+            Fotografía: No transmitida.
+        </div>
+    </div>
+
+    <div class="pie">
+        Proyecto académico · Simulación con datos ficticios.
+        No representa un ataque real ni una vulnerabilidad comprobada.
     </div>
 </div>
 </body>
@@ -593,15 +600,50 @@ def inicio():
     return render_template_string(PAGINA)
 
 
+@app.route("/registrar-demo", methods=["POST"])
+def registrar_demo():
+    global ultimo_evento
+
+    datos = request.get_json(silent=True) or {}
+
+    perfil = datos.get("perfil", "")
+    monto = datos.get("monto", "")
+
+    actividades_validas = [
+        "Estudiante",
+        "Trabajador",
+        "Independiente"
+    ]
+
+    cantidades_validas = [
+        "1000000",
+        "1500000",
+        "2500000"
+    ]
+
+    if perfil not in actividades_validas or monto not in cantidades_validas:
+        return jsonify({"error": "Datos de prueba no válidos"}), 400
+
+    ultimo_evento = {
+        "estado": "Evento de prueba recibido",
+        "actividad": perfil,
+        "cantidad": "$" + format(int(monto), ",").replace(",", "."),
+        "fecha": datetime.now().strftime("%d/%m/%Y %H:%M:%S")
+    }
+
+    return jsonify({"ok": True})
+
+
 @app.route("/atacante")
 def consola():
-    return render_template_string(CONSOLA)
+    return render_template_string(CONSOLA, evento=ultimo_evento)
 
 
 if __name__ == "__main__":
     print("CrediFlash iniciado.")
     print("Experiencia: http://127.0.0.1:5000/")
     print("Consola educativa: http://127.0.0.1:5000/atacante")
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="0.0.0.0", port=5000, debug=False)
+
 
 
