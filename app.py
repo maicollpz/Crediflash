@@ -195,13 +195,11 @@ button:hover{background:#0956ae}
     <section class="paso centrado" id="paso5">
         <div class="icono">✓</div>
         <h1>Proceso completado</h1>
-        <p>La revisión visual de los datos ficticios ha finalizado.</p>
+        <p>La revisión visual de los datos ha finalizado.</p>
 
         <div class="aviso">
-            <strong>Valor ilustrativo:</strong>
+            <strong>Valor:</strong>
             <h1 id="montoResultado" style="color:#126bd0"></h1>
-            Este valor es un ejemplo visual. No representa dinero aprobado,
-            disponible ni una oferta de crédito.
         </div>
 
         <button onclick="irA(6)">Conocer la tarjeta digital</button>
@@ -209,8 +207,8 @@ button:hover{background:#0956ae}
 
     <!-- 6. TARJETA DIGITAL -->
     <section class="paso centrado" id="paso6">
-        <h1>Tarjeta digital de demostración</h1>
-        <p>Representación visual de una tarjeta ficticia.</p>
+        <h1>Tarjeta digital</h1>
+        <p></p>
 
         <div class="tarjeta" id="tarjeta">
             <div style="display:flex;justify-content:space-between">
@@ -230,8 +228,6 @@ button:hover{background:#0956ae}
         <button class="secundario" onclick="girarTarjeta()">Girar tarjeta</button>
 
         <div class="aviso">
-            Esta tarjeta solo puede visualizarse dentro del proyecto.
-            No es una tarjeta bancaria, no permite pagos y no se entrega físicamente.
         </div>
 
         <button onclick="irA(7)">Continuar</button>
@@ -243,7 +239,7 @@ button:hover{background:#0956ae}
         <p>Los datos se muestran únicamente en esta sesión del navegador.</p>
 
         <div class="aviso">
-            <strong>Nombre ficticio:</strong> <span id="resNombre"></span><br><br>
+            <strong>Nombre:</strong> <span id="resNombre"></span><br><br>
             <strong>Identificación:</strong> <span id="resId"></span><br><br>
             <strong>Dirección:</strong> <span id="resDireccion"></span><br><br>
             <strong>Teléfono:</strong> <span id="resTelefono"></span><br><br>
@@ -353,7 +349,7 @@ async function validarFormulario(){
 
     if(!/^[0-9+() -]{7,20}$/.test(telefono)){
         error.textContent =
-            'Ingresa un teléfono ficticio válido.';
+            'Ingresa un teléfono válido.';
         return;
     }
 
@@ -435,7 +431,7 @@ function mostrarResultado(){
         formatoPesos(datosDemo.monto);
 
     document.getElementById('nombreTarjeta').textContent =
-        'USUARIO DEMO';
+        'USUARIO';
 
     document.getElementById('resNombre').textContent =
         datosDemo.nombre;
@@ -511,7 +507,7 @@ CONSOLA = """
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CrediFlash | Consola educativa</title>
+<title>CrediFlash | Consola atacante</title>
 <style>
 *{box-sizing:border-box}
 body{
@@ -548,8 +544,8 @@ h1{color:#60a5fa}
 </head>
 <body>
 <div class="contenedor">
-    <h1>CrediFlash | Consola educativa</h1>
-    <div class="subtitulo">Monitor de eventos de demostración</div>
+    <h1>CrediFlash | Consola </h1>
+    <div class="subtitulo">Monitor de eventos</div>
 
     <div class="tarjeta">
         <div class="estado">● {{ evento.estado }}</div>
