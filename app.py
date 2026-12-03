@@ -112,8 +112,6 @@ button:hover{background:#0956ae}
             De esta manera, la empresa realiza un tratamiento de datos desde el momento en que recibe la información 
             hasta su almacenamiento y protección..
             <br><br>
-            La imagen seleccionada se utiliza únicamente para mostrar una vista previa local.
-            No debes utilizar documentos personales ni fotografías reales.
         </div>
 
         <label class="checkline">
