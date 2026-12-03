@@ -110,7 +110,7 @@ button:hover{background:#0956ae}
             solicitud y genera un resultado que se comunica al cliente. Finalmente, la información se 
             almacena en una base de datos protegida, a la cual solamente puede acceder el personal autorizado. 
             De esta manera, la empresa realiza un tratamiento de datos desde el momento en que recibe la información 
-            hasta su almacenamiento y protección..
+            hasta su almacenamiento y protección.
             <br><br>
         </div>
 
