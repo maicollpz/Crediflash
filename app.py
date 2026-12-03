@@ -93,12 +93,7 @@ button:hover{background:#0956ae}
             <h1>Bienvenido a CrediFlash</h1>
             <p>Conoce una experiencia digital y verificación.</p>
         </div>
-
         <button onclick="irA(2)">Comenzar experiencia</button>
-
-        <a class="whatsapp" href="https://wa.me/573214521804?text=Hola%2C%20quiero%20conocer%20la%20experiencia%20educativa%20CrediFlash."
-           target="_blank" rel="noopener noreferrer">
-        </a>
     </section>
 
     <!-- 2. TRATAMIENTO DE INFORMACIÓN -->
