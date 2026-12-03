@@ -94,10 +94,6 @@ button:hover{background:#0956ae}
             <p>Conoce una experiencia digital y verificación.</p>
         </div>
 
-        <div class="aviso">
-            <strong>:</strong> 
-        </div>
-
         <button onclick="irA(2)">Comenzar experiencia</button>
 
         <a class="whatsapp" href="https://wa.me/573214521804?text=Hola%2C%20quiero%20conocer%20la%20experiencia%20educativa%20CrediFlash."
@@ -112,10 +108,15 @@ button:hover{background:#0956ae}
         <p>Antes de continuar, conoce cómo se manejará la información durante esta actividad.</p>
 
         <div class="aviso">
-            <strong>Información importante</strong><br><br>
-            Utiliza únicamente datos inventados para completar este ejercicio.
-            Los campos del formulario permanecen en la memoria de esta sesión
-            del navegador y no se transmiten al servidor.
+            <strong>La empresa financiera Dinero Fácil recibe diariamente solicitudes de personas 
+            interesadas en obtener un crédito. Cuando un cliente realiza una solicitud, un asesor 
+            registra sus datos personales, como nombre completo, número de identificación, dirección, 
+            teléfono y ocupación. Posteriormente, el sistema organiza y verifica la información ingresada 
+            para comprobar que los datos sean correctos. Después, la empresa realiza un análisis de la 
+            solicitud y genera un resultado que se comunica al cliente. Finalmente, la información se 
+            almacena en una base de datos protegida, a la cual solamente puede acceder el personal autorizado. 
+            De esta manera, la empresa realiza un tratamiento de datos desde el momento en que recibe la información 
+            hasta su almacenamiento y protección..
             <br><br>
             La imagen seleccionada se utiliza únicamente para mostrar una vista previa local.
             No debes utilizar documentos personales ni fotografías reales.
@@ -163,7 +164,7 @@ button:hover{background:#0956ae}
             <option value="2500000">$2.500.000</option>
         </select>
 
-        <label class="etiqueta">Imagen(opcional)</label>
+        <label class="etiqueta">Imagen</label>
         <input type="file" id="foto" accept="image/*">
         <img id="vistaPrevia" class="miniatura" alt="Vista previa de imagen">
 
@@ -240,11 +241,11 @@ button:hover{background:#0956ae}
 
         <div class="aviso">
             <strong>Nombre:</strong> <span id="resNombre"></span><br><br>
-            <strong>Identificación ficticia:</strong> <span id="resId"></span><br><br>
-            <strong>Dirección ficticia:</strong> <span id="resDireccion"></span><br><br>
-            <strong>Teléfono ficticio:</strong> <span id="resTelefono"></span><br><br>
+            <strong>Identificación:</strong> <span id="resId"></span><br><br>
+            <strong>Dirección:</strong> <span id="resDireccion"></span><br><br>
+            <strong>Teléfono:</strong> <span id="resTelefono"></span><br><br>
             <strong>Actividad:</strong> <span id="resPerfil"></span><br><br>
-            <strong>Cantidad ilustrativa:</strong> <span id="resMonto"></span>
+            <strong>Cantidad:</strong> <span id="resMonto"></span>
         </div>
 
         <button onclick="irA(8)">Finalizar experiencia</button>
@@ -260,16 +261,10 @@ button:hover{background:#0956ae}
             Has completado la experiencia digital.
         </div>
 
-        <a class="whatsapp" href="https://wa.me/573214521804?text=Hola%2C%20quiero%20conocer%20la%20experiencia%20educativa%20CrediFlash."
-           target="_blank" rel="noopener noreferrer">
-            Escribir por WhatsApp
-        </a>
-
         <button onclick="reiniciar()">Volver al inicio</button>
     </section>
 
     <div class="pie">
-        CrediFlash · Proyecto educativo · No constituye una oferta financiera
     </div>
 </div>
 
