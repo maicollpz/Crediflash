@@ -540,17 +540,19 @@ h1{color:#60a5fa}
     <div class="subtitulo">Monitor de eventos</div>
 
     <div class="tarjeta">
-        <div class="estado">● {{ evento.estado }}</div>
+    <h3>Actividad registrada</h3>
 
-        <div class="etiqueta">Actividad registrada</div>
-        <div class="valor">{{ evento.actividad }}</div>
+    <div class="estado">● {{ evento.estado }}</div>
 
-        <div class="etiqueta">Cantidad ilustrativa</div>
-        <div class="valor">{{ evento.cantidad }}</div>
+    <div class="etiqueta">Actividad registrada</div>
+    <div class="valor">{{ evento.actividad }}</div>
 
-        <div class="etiqueta">Fecha del evento</div>
-        <div class="valor">{{ evento.fecha }}</div>
-    </div>
+    <div class="etiqueta">Cantidad ilustrativa</div>
+    <div class="valor">{{ evento.cantidad }}</div>
+
+    <div class="etiqueta">Fecha del evento</div>
+    <div class="valor">{{ evento.fecha }}</div>
+</div>
 
     <div class="tarjeta">
         <h3>Evaluación de seguridad</h3>
